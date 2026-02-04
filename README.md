@@ -110,7 +110,6 @@ I’m also working on **CI/CD integration** so documentation can be **generated/
 * **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
 * **Microservices domain documentation pack** — `link-to-repo-or-docs`
 * **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
-* **Markdown course content + style guide** — `link-to-repo`
 * **Architecture & UML diagrams gallery** — `link-to-repo-or-folder`
 
 ---
