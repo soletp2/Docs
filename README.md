@@ -107,7 +107,7 @@ I’m also working on **CI/CD integration** so documentation can be **generated/
 
 ## Portfolio highlights (placeholders you can link on GitHub)
 
-* **OpenAPI-first REST documentation** — [link-to-repo-or-docs](https://github.com/soletp2/openapi-example)
+* **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
 * **Microservices domain documentation pack** — `link-to-repo-or-docs`
 * **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
 * **Markdown course content + style guide** — `link-to-repo`
