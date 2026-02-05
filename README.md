@@ -49,7 +49,7 @@
 ## Portfolio highlights (placeholders you can link on GitHub)
 
 * **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
-* **Microservices domain documentation pack** — `link-to-repo-or-docs`
+* **Microservices domain documentation pack** — [Link to repo](https://github.com/soletp2/microservice-documentation-examples)
 * **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
 * **Architecture & UML diagrams gallery** — `link-to-repo-or-folder`
 
