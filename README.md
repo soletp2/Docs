@@ -49,7 +49,7 @@
 ## Portfolio highlights
 
 * **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
-* **Microservices domain documentation pack** — [Link to repo](https://github.com/soletp2/microservice-documentation-examples)
+* **Microservices domain documentation** — [Link to repo](https://github.com/soletp2/microservice-documentation-examples)
 
 ---
 
