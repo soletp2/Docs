@@ -46,12 +46,10 @@
 
 ---
 
-## Portfolio highlights (placeholders you can link on GitHub)
+## Portfolio highlights
 
 * **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
 * **Microservices domain documentation pack** — [Link to repo](https://github.com/soletp2/microservice-documentation-examples)
-* **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
-* **Architecture & UML diagrams gallery** — `link-to-repo-or-folder`
 
 ---
 
@@ -59,6 +57,7 @@
 
 ## **Senior Technical Writer — GridDynamics**
 
+* Intergating AI into build pipeline in order to automatically generate documentation
 * OpenAPI annotations in Java → OpenAPI definitions + REST API documentation
 * Domain and application documentation (visual + written)
 * Flow/sequence/architecture diagrams
@@ -100,17 +99,17 @@ I use AI to accelerate documentation work **without compromising correctness**:
 * consistency checks (terminology, style, completeness)
 * diagram generation support (when validated against source/system reality)
 
-I’m also working on **CI/CD integration** so documentation can be **generated/updated automatically** during pipeline runs (e.g., OpenAPI artifacts, versioned docs, publish steps). 
+I’m also working on **build process AI integration** so documentation can be **generated/updated automatically** during pipeline runs (e.g., OpenAPI artifacts, versioned docs, publish steps). 
 
 ---
 
 ## Toolbox
 
-* **Docs-as-code**: Markdown, Git
-* **API**: OpenAPI / Swagger, Postman
-* **PM / Collaboration**: Jira, Confluence, Microsoft Office, Google Docs
-* **Modeling**: UML, flow/sequence/architecture diagramming
-* **Practices**: SDLC, requirements management, change control, risk management 
+* **Docs-as-code:** Markdown (README, ADRs, runbooks), Git (branching/review workflows, PR-based documentation updates, versioning + traceability)
+* **API:** OpenAPI / Swagger (spec-first or code-first, schema design, examples, error models), Postman (collections/environments, automated tests, shareable API demos)
+* **PM / Collaboration:** Jira (user stories, acceptance criteria, workflows), Confluence (knowledge base, release notes, SOPs), Microsoft Office (Word/Excel/PowerPoint reporting), Google Docs (collaborative editing/review), ERP (process documentation, data flows, user guides/training materials)
+* **Modeling:** UML (use cases, class diagrams), flowcharts, sequence diagrams, system/context + architecture diagrams (component/container-level views, integration maps)
+* **Practices:** SDLC (Agile/Waterfall documentation), requirements management (functional/non-functional, traceability), change control (versioning, approvals, impact analysis), risk management (risk logs, mitigation plans), quality/compliance support (verification/validation alignment where applicable)
 
 ---
 
