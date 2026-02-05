@@ -46,6 +46,15 @@
 
 ---
 
+## Portfolio highlights (placeholders you can link on GitHub)
+
+* **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
+* **Microservices domain documentation pack** — `link-to-repo-or-docs`
+* **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
+* **Architecture & UML diagrams gallery** — `link-to-repo-or-folder`
+
+---
+
 ## Experience snapshot
 
 ## **Senior Technical Writer — GridDynamics**
@@ -102,15 +111,6 @@ I’m also working on **CI/CD integration** so documentation can be **generated/
 * **PM / Collaboration**: Jira, Confluence, Microsoft Office, Google Docs
 * **Modeling**: UML, flow/sequence/architecture diagramming
 * **Practices**: SDLC, requirements management, change control, risk management 
-
----
-
-## Portfolio highlights (placeholders you can link on GitHub)
-
-* **OpenAPI-first REST documentation** — [Link to repo](https://github.com/soletp2/openapi-example)
-* **Microservices domain documentation pack** — `link-to-repo-or-docs`
-* **Medical device documentation samples (sanitized)** — `link-to-repo-or-pdf`
-* **Architecture & UML diagrams gallery** — `link-to-repo-or-folder`
 
 ---
 
