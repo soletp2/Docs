@@ -28,87 +28,87 @@ This repository contains documentation samples organized by category. Each sampl
 ### Product & Engineering Documentation (end-to-end)
 
 - **Software requirements:** SRS, functional & non-functional requirements, requirement traceability
-- - **Software design:** system/module design docs, interface specs, architecture narratives
-  - - **Testing & verification:** test design documentation, test cases, review reports
-    - - **Diagrams** (UML + system views): sequence diagrams, flow diagrams, use case diagrams, architecture diagrams
-     
-      - ### Regulated Documentation for Medical Device Software
-     
-      - - SOP-aligned documentation (QMS-driven workflows)
-        - - Validation deliverables: Software Validation Plans, Tool Validation Plans, Computerized System Validation (CSV) Plans
-          - - Risk & change documentation: risk management reports, change impact analysis
-           
-            - ### API & Microservices Documentation
-           
-            - - **OpenAPI documentation** from source: writing OpenAPI annotations directly in Java, producing OpenAPI definitions and documenting REST controllers
-              - - **Microservices documentation:** domain documentation, service responsibilities and boundaries, interaction contracts, flows, and architecture views
-               
-                - ### Educational Technical Content (docs-as-code)
-               
-                - - Authoring and maintaining Markdown-based learning content for Python, Java, JavaScript, QA, DevOps
-                  - - Developing style guidance: unified style guide, tone-of-voice updates, documentation guidelines and streamlined review process
-                   
-                    - ---
+- **Software design:** system/module design docs, interface specs, architecture narratives
+- **Testing & verification:** test design documentation, test cases, review reports
+- **Diagrams** (UML + system views): sequence diagrams, flow diagrams, use case diagrams, architecture diagrams
 
-                    ## Experience Snapshot
+### Regulated Documentation for Medical Device Software
 
-                    ### Senior Technical Writer — GridDynamics
-                    *July 2025 – Present*
+- SOP-aligned documentation (QMS-driven workflows)
+- Validation deliverables: Software Validation Plans, Tool Validation Plans, Computerized System Validation (CSV) Plans
+- Risk & change documentation: risk management reports, change impact analysis
 
-                    - Integrating AI into build pipeline to automatically generate documentation
-                    - - OpenAPI annotations in Java for REST API documentation
-                      - - Domain and application documentation (visual + written)
-                        - - Flow/sequence/architecture diagrams
-                          - - Design documentation from overview to service-specific detail
-                            - - SME interviews + documentation validation
-                             
-                              - ### Project Manager & Technical Writer — GlobalLogic
-                              - *November 2021 – July 2025*
-                             
-                              - **Technical Writing (healthcare / medical device context):**
-                              - - DSDs, SRS, software development plans, code review reports
-                                - - CSV plans + software/tool validation ownership
-                                  - - Test cases, risk reports, change impact analysis
-                                    - - Documentation strategy, templates, documentation planning
-                                     
-                                      - **Project Management:**
-                                      - - Led a team of **14 developers** (including embedded C++)
-                                        - - Sprint planning, risk management, resource allocation
-                                          - - Cross-functional delivery + stakeholder communication
-                                           
-                                            - ### Technical Writer (Part-time) — Mate Academy
-                                            - *March 2024 – April 2025*
-                                           
-                                            - - Markdown + Git docs-as-code for course content
-                                              - - Style guide + Tone of Voice implementation
-                                                - - Documentation guidelines and review process improvements
-                                                 
-                                                  - ---
+### API & Microservices Documentation
 
-                                                  ## AI + Automation in Documentation
+- **OpenAPI documentation** from source: writing OpenAPI annotations directly in Java, producing OpenAPI definitions and documenting REST controllers
+- **Microservices documentation:** domain documentation, service responsibilities and boundaries, interaction contracts, flows, and architecture views
 
-                                                  I use AI to accelerate documentation work without compromising correctness: drafting structure, consistency checks, and diagram generation support. I'm also working on build-process AI integration so documentation can be generated/updated automatically during pipeline runs (e.g., OpenAPI artifacts, versioned docs, publish steps).
+### Educational Technical Content (docs-as-code)
 
-                                                  ---
+- Authoring and maintaining Markdown-based learning content for Python, Java, JavaScript, QA, DevOps
+- Developing style guidance: unified style guide, tone-of-voice updates, documentation guidelines and streamlined review process
 
-                                                  ## Toolbox
+---
 
-                                                  - **Docs-as-code:** Markdown, Git (branching, PR-based review, versioning)
-                                                  - - **API:** OpenAPI / Swagger, Postman
-                                                    - - **PM / Collaboration:** Jira, Confluence, Microsoft Office, Google Docs
-                                                      - - **Modeling:** UML, flowcharts, sequence diagrams, architecture diagrams
-                                                        - - **Practices:** SDLC (Agile/Waterfall), requirements management, change control, risk management
-                                                         
-                                                          - ---
+## Experience Snapshot
 
-                                                          ## Education
+### Senior Technical Writer — GridDynamics
+*July 2025 – Present*
 
-                                                          - **Lviv Polytechnic University** — Applied Linguistics (Bachelors), graduated June 2024
-                                                          - - **Diablo Valley College** — Summer Educational Online Program (July 2021)
-                                                           
-                                                            - ---
+- Integrating AI into build pipeline to automatically generate documentation
+- OpenAPI annotations in Java for REST API documentation
+- Domain and application documentation (visual + written)
+- Flow/sequence/architecture diagrams
+- Design documentation from overview to service-specific detail
+- SME interviews + documentation validation
 
-                                                            ## Contact
+### Project Manager & Technical Writer — GlobalLogic
+*November 2021 – July 2025*
 
-                                                            - **Email:** pavlosoletskyy@gmail.com
-                                                            - - **Location:** Europe
+**Technical Writing (healthcare / medical device context):**
+- DSDs, SRS, software development plans, code review reports
+- CSV plans + software/tool validation ownership
+- Test cases, risk reports, change impact analysis
+- Documentation strategy, templates, documentation planning
+
+**Project Management:**
+- Led a team of **14 developers** (including embedded C++)
+- Sprint planning, risk management, resource allocation
+- Cross-functional delivery + stakeholder communication
+
+### Technical Writer (Part-time) — Mate Academy
+*March 2024 – April 2025*
+
+- Markdown + Git docs-as-code for course content
+- Style guide + Tone of Voice implementation
+- Documentation guidelines and review process improvements
+
+---
+
+## AI + Automation in Documentation
+
+I use AI to accelerate documentation work without compromising correctness: drafting structure, consistency checks, and diagram generation support. I'm also working on build-process AI integration so documentation can be generated/updated automatically during pipeline runs (e.g., OpenAPI artifacts, versioned docs, publish steps).
+
+---
+
+## Toolbox
+
+- **Docs-as-code:** Markdown, Git (branching, PR-based review, versioning)
+- **API:** OpenAPI / Swagger, Postman
+- **PM / Collaboration:** Jira, Confluence, Microsoft Office, Google Docs
+- **Modeling:** UML, flowcharts, sequence diagrams, architecture diagrams
+- **Practices:** SDLC (Agile/Waterfall), requirements management, change control, risk management
+
+---
+
+## Education
+
+- **Lviv Polytechnic University** — Applied Linguistics (Bachelors), graduated June 2024
+- **Diablo Valley College** — Summer Educational Online Program (July 2021)
+
+---
+
+## Contact
+
+- **Email:** pavlosoletskyy@gmail.com
+- **Location:** Europe
