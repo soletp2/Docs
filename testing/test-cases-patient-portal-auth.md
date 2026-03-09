@@ -1,4 +1,4 @@
-testing/test-cases-patient-portal-auth.md# Test Cases — Patient Portal Authentication
+# Test Cases — Patient Portal Authentication
 ## MedConnect Platform
 
 | Field | Value |
