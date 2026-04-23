@@ -1,17 +1,18 @@
-# ADR-001: Adopt Event-Driven Architecture for Inter-Service Communication
+# ADR-001: Event-Driven Messaging for Inter-Service Communication
 
-| Field | Value |
-|---|---|
-| **Status** | Accepted |
-| **Date** | 2025-09-12 |
-| **Deciders** | Pavlo Soletskyi (Tech Writer / Documentation Lead), Andrii Koval (Lead Architect), Olena Marchuk (Principal Engineer) |
-| **Category** | Architecture |
+| Field             | Value                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| **Status**        | Accepted                                                                                     |
+| **Decision Date** | 2025-09-12                                                                                   |
+| **Last Reviewed** | 2026-04-23                                                                                   |
+| **Deciders**      | Architecture Review Board, Platform Engineering Representative, Documentation Representative |
+| **Category**      | Architecture                                                                                 |
 
 ---
 
 ## Context
 
-The MedConnect platform consists of 12 microservices that need to communicate reliably. The current architecture relies on synchronous REST calls between services. This creates several problems:
+The Example Platform consists of 12 microservices that need to communicate reliably. The current architecture relies on synchronous REST calls between services. This creates several problems:
 
 - **Tight coupling:** services must know each other's addresses and API contracts at call time
 - **Cascade failures:** if the Notification Service is down, the Scheduling Service's appointment booking call fails even though the booking itself succeeded
@@ -30,20 +31,29 @@ Each service will:
 2. **Subscribe to relevant events** through dedicated queues with routing key bindings
 3. **Retain synchronous REST/gRPC** only for queries that require immediate responses (e.g., "get available appointment slots")
 
+### Decision drivers
+
+- Minimize service coupling across transactional workflows
+- Isolate downstream failures from core business transactions
+- Improve scalability during peak appointment and notification traffic
+- Reduce the amount of custom retry and dead-letter handling code
+
 RabbitMQ was selected over Apache Kafka for the following reasons:
-| Criterion | RabbitMQ | Apache Kafka |
-|---|---|---|
-| Message routing flexibility | Advanced (topic, headers, fanout exchanges) | Limited (topic-based partitions) |
-| Delivery guarantees | Per-message acknowledgment | Offset-based (consumer responsibility) |
-| Operational complexity | Moderate (familiar to the team) | High (ZooKeeper/KRaft, partition management) |
-| Message ordering | Per-queue FIFO | Per-partition ordering |
-| Team expertise | 3 engineers with production experience | No team experience |
-| Latency | Sub-millisecond for small messages | Higher due to batching |
-| Use case fit | Transactional messaging, task queues | Event streaming, log aggregation |
+
+| Criterion                   | RabbitMQ                                | Apache Kafka                          |
+| --------------------------- | --------------------------------------- | ------------------------------------- |
+| Message routing flexibility | Advanced exchanges and routing patterns | Primarily topic and partition based   |
+| Delivery guarantees         | Per-message acknowledgment              | Offset tracking at consumer level     |
+| Operational complexity      | Moderate and familiar to the team       | Higher due to platform administration |
+| Message ordering            | Per-queue FIFO                          | Per-partition ordering                |
+| Team expertise              | Existing production experience          | No current production experience      |
+| Latency                     | Low latency for transactional messages  | Optimized for streaming throughput    |
+| Use case fit                | Transactional messaging and task queues | Event streaming and log aggregation   |
 
 ## Consequences
 
 **Positive:**
+
 - Services are decoupled: publishers and consumers evolve independently
 - Failures are isolated: the Scheduling Service can book an appointment and publish an event even if the Notification Service is temporarily unavailable
 - Horizontal scalability: add more consumer instances to handle increased load without modifying publishers
@@ -51,12 +61,14 @@ RabbitMQ was selected over Apache Kafka for the following reasons:
 - Event sourcing potential: domain events can be replayed for debugging, auditing, or rebuilding state
 
 **Negative:**
-- Increased infrastructure complexity: RabbitMQ cluster must be provisioned, monitored, and maintained (mitigated by using Amazon MQ managed service)
+
+- Increased infrastructure complexity: RabbitMQ cluster must be provisioned, monitored, and maintained (mitigated by using a managed broker service)
 - Eventual consistency: consumers process events asynchronously, so there is a brief window where data may be out of sync across services
 - Debugging is harder: tracing a request across multiple services and queues requires distributed tracing (we will adopt OpenTelemetry)
 - Schema evolution: event payloads must be versioned carefully to avoid breaking consumers (we will adopt a schema registry with JSON Schema validation)
 
 **Neutral:**
+
 - Synchronous APIs remain for read-heavy, latency-sensitive operations
 - Existing REST endpoints are preserved for backward compatibility during migration; the transition will be phased over 3 sprints
 
@@ -66,6 +78,16 @@ This decision has been reviewed for HIPAA compliance. All events containing PHI 
 
 ---
 
-                                      ## Related Documents
+## Related Documents
+
 - [SDD-NS-2026-003 — Notification Service Design](../software-design/design-doc-notification-service.md)
 - [SRS-PP-2026-001 — Patient Portal Requirements](../software-requirements/srs-patient-portal.md)
+
+---
+
+## Revision History
+
+| Version | Date       | Author           | Changes                                                       |
+| ------- | ---------- | ---------------- | ------------------------------------------------------------- |
+| 1.0     | 2025-09-12 | Portfolio Sample | Initial ADR decision record                                   |
+| 1.1     | 2026-04-23 | Portfolio Sample | Standardized metadata, decision drivers, and table formatting |

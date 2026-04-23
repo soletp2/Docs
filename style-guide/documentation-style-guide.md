@@ -1,177 +1,184 @@
-# Documentation Style Guide
-## MedConnect Platform — Technical Writing Standards
+# Documentation Style Guide: Example Platform
 
-| Field | Value |
-|---|---|
-| **Version** | 2.0 |
-| **Author** | Pavlo Soletskyi |
-| **Last Updated** | 2026-03-01 |
-| **Audience** | Technical writers, developers, QA engineers |
+| Field            | Value                                       |
+| ---------------- | ------------------------------------------- |
+| **Version**      | 2.1                                         |
+| **Author**       | Portfolio Sample                            |
+| **Last Updated** | 2026-04-23                                  |
+| **Audience**     | Technical writers, developers, QA engineers |
+| **Status**       | Active                                      |
 
 ---
 
 ## 1. Purpose
 
-This style guide establishes consistent standards for all MedConnect technical documentation. It covers language, formatting, structure, and terminology to ensure clarity, consistency, and accessibility across the entire documentation suite.
+This style guide defines the editorial, structural, and formatting rules used
+across the Example Platform documentation set. It is intended to keep the
+portfolio consistent, accessible, and publication-ready.
 
 ---
 
-## 2. Voice and Tone
+## 2. Voice and tone
 
-### General Principles
+### General principles
 
-- **Clear over clever.** Prioritize understanding over elegance. Every sentence should have a single, unambiguous interpretation.
-- **Active voice.** Use active voice whenever possible. Say "The system validates the input" instead of "The input is validated by the system."
-- **Present tense.** Describe what the software does, not what it will do. "The API returns a JSON response" — not "The API will return a JSON response."
-- **Second person for guides.** In how-to content, address the reader directly: "You can configure quiet hours in Settings."
-- **Third person for specifications.** In SRS, SDD, and similar formal documents: "The system shall..."
+- **Clear over clever.** Prefer plain language over stylistic flourish.
+- **Active voice by default.** Use direct constructions wherever possible.
+- **Present tense for behavior.** Describe what the system does, not what it
+  will do.
+- **Audience-aware wording.** Match the language to developers, QA,
+  stakeholders, or end users.
+- **Consistency over variation.** Reuse the same terms for the same concepts.
 
-### Audience Awareness
+### Audience guidance
 
-| Audience | Tone | Complexity |
-|---|---|---|
-| Developers (API docs, SDDs) | Direct, technical, precise | Use technical terms freely; assume familiarity with HTTP, REST, JSON |
-| End users (help articles) | Friendly, supportive, task-oriented | Avoid jargon; explain acronyms on first use |
-| Stakeholders (release notes) | Professional, concise, outcome-focused | Emphasize business impact; minimize implementation details |
-| QA (test cases) | Neutral, step-by-step, unambiguous | Every step must be reproducible without interpretation |
+| Audience                    | Tone                                   | Guidance                                                   |
+| --------------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| Developers                  | Direct, technical, precise             | Assume familiarity with APIs, protocols, and architecture  |
+| QA engineers                | Neutral, procedural, unambiguous       | Write steps so they can be executed without interpretation |
+| Stakeholders                | Concise, outcome-focused, professional | Emphasize impact, risk, and release significance           |
+| End users or administrators | Supportive, task-oriented              | Minimize jargon and explain acronyms on first use          |
 
 ---
 
-## 3. Language Rules
+## 3. Language rules
 
-### Word Choice
+### Preferred wording
 
-| Use | Avoid |
-|---|---|
-| "Select" (for UI elements) | "Click on" |
-| "Enter" (for text input) | "Type in" |
-| "Ensure" | "Make sure" |
-| "For example" | "e.g." in body text (OK in tables/parenthetical) |
-| "Allows you to" or "Enables" | "Lets you" |
-| "Approximately" | "About" (in technical contexts) |
+| Use                   | Avoid                         |
+| --------------------- | ----------------------------- |
+| "Select"              | "Click on"                    |
+| "Enter"               | "Type in"                     |
+| "Ensure"              | "Make sure"                   |
+| "For example"         | "e.g." in body text           |
+| "Enables" or "allows" | "Lets"                        |
+| "Approximately"       | "About" in technical contexts |
 
-### Terminology Consistency
+### Terminology
 
-Maintain a shared terminology list. Always use the same term for the same concept:
-
-| Correct Term | Do Not Use |
-|---|---|
-| Patient Portal | patient portal, portal, PP |
-| Notification Service | notification service, notifier, NS |
-| appointment slot | time slot, available slot, booking slot |
-| provider | doctor, physician, clinician (unless context-specific) |
-| authentication | auth, login (use "login" only as a noun/UI label) |
+| Preferred term       | Avoid                                                   |
+| -------------------- | ------------------------------------------------------- |
+| Patient Portal       | patient portal, portal, PP                              |
+| Notification Service | notification service, notifier, NS                      |
+| appointment slot     | time slot, available slot, booking slot                 |
+| provider             | doctor, physician, clinician unless clinically required |
+| authentication       | auth, login as a verb                                   |
 
 ### Capitalization
 
-- **Product names:** Always capitalize (Patient Portal, MedConnect Platform)
-- **UI elements:** Match the exact label in the interface ("Click **Save Changes**")
-- **Headings:** Use sentence case ("How to schedule an appointment") except for document titles
-- **Acronyms:** Spell out on first use, then use the acronym ("Multi-Factor Authentication (MFA)")
-- **Code elements:** Use backticks, not capitalization (`appointmentId`, not AppointmentId in prose)
+- Capitalize product and service names consistently.
+- Match UI labels exactly when quoting interface text.
+- Use sentence case for headings unless a document standard requires otherwise.
+- Spell out acronyms on first use, then use the acronym consistently.
+- Use backticks for code identifiers, commands, endpoints, and filenames.
 
 ---
 
-## 4. Formatting Standards
+## 4. Document structure
 
-### Markdown Conventions
+Each formal document should include:
 
-- Use ATX-style headers (`#`, `##`, `###`). Do not skip heading levels.
-- Use fenced code blocks with language identifiers:
-  ````
-  ```json
-  { "key": "value" }
-  ```
-  ````
-- Use tables for structured data. Align pipes for readability in source.
-- Use bold (`**text**`) for UI labels and emphasis. Use backticks for code, file names, API endpoints, and commands.
-- Use unordered lists (`-`) for non-sequential items; use ordered lists (`1.`) for sequential steps.
+1. A clear title and metadata table
+2. A purpose or overview section
+3. Structured body sections with stable headings
+4. References, traceability, or related documents where appropriate
+5. Revision history
 
-### Document Structure
+For portfolio-facing material, include a sanitization note when the document
+contains generalized examples.
 
-Every document should include:
+---
 
-1. **Title and metadata table** — document ID, version, author, date, status
-2. **Introduction / Purpose** — one paragraph explaining what the document covers
-3. **Body sections** — organized logically (by feature, by component, chronologically)
-4. **Revision history** — version, date, author, summary of changes
+## 5. Markdown standards
 
-### File Naming
+- Use ATX headings (`#`, `##`, `###`) and preserve a consistent heading
+  hierarchy.
+- Use fenced code blocks with a language identifier whenever possible.
+- Surround tables and code blocks with blank lines.
+- Use ordered lists for sequences and unordered lists for collections.
+- Keep tables readable in source and predictable in rendered Markdown.
 
-- Use lowercase with hyphens: `design-doc-notification-service.md`
-- Include the document type prefix: `srs-`, `sdd-`, `adr-`, `tc-`, `runbook-`
-- Use the service or feature name: `rest-api-reference-scheduling.md`
+Example fenced code block:
 
-### Folder Structure
-
+````text
+```json
+{
+  "key": "value"
+}
 ```
+````
+
+Example folder structure:
+
+```text
 docs/
-  api-documentation/     # API references, endpoint docs
-  architecture/          # ADRs, architecture overviews
-  release-notes/         # Per-version release notes
-  runbooks/              # Operational runbooks
-  software-design/       # SDDs, interface specs
-  software-requirements/ # SRS documents
-  style-guide/           # This guide and templates
-  testing/               # Test cases, test plans
+  api-documentation/
+  architecture/
+  release-notes/
+  runbooks/
+  software-design/
+  software-requirements/
+  style-guide/
+  testing/
 ```
 
 ---
 
-## 5. API Documentation Standards
+## 6. Accessibility and inclusivity
 
-### Endpoint Documentation
-
-Every API endpoint must include:
-
-- HTTP method and path (`GET /v2/appointments/{id}`)
-- One-sentence description of what it does
-- Authentication requirements and required scopes
-- Request parameters (path, query, header, body) in a table with type, required/optional, description
-- Request body example (JSON, with realistic sample data)
-- Response examples for success and common error codes
-- Business rules or constraints that affect the endpoint
-
-### Code Examples
-
-- Use realistic but fictional data (not "foo/bar" or "test123")
-- Include both request and response in API docs
-- Show error responses alongside success responses
-- Use consistent formatting: 2-space indentation for JSON
+- Add a short text description below every diagram.
+- Write link text so it makes sense out of context.
+- Avoid color-only meaning in prose or captions.
+- Use inclusive, role-based language where possible.
+- Prefer realistic fictional names over joke or placeholder data.
 
 ---
 
-## 6. Diagrams
+## 7. API documentation standards
 
-- Use ASCII diagrams in Markdown for quick inline visuals (architecture overviews, sequence flows)
-- Use Mermaid syntax where supported by the rendering platform
-- Label all boxes, arrows, and connections
-- Include a text description below every diagram for accessibility
-- Keep diagrams focused: one diagram per concept
+Each API endpoint should include:
 
----
-
-## 7. Review Checklist
-
-Before submitting documentation for review, verify:
-
-- [ ] Spelling and grammar checked
-- [ ] All acronyms spelled out on first use
-- [ ] Code examples tested and syntactically valid
-- [ ] Links are valid and point to correct targets
-- [ ] Metadata table is complete and current
-- [ ] Revision history updated
-- [ ] Consistent terminology (check against terminology list)
-- [ ] Active voice used throughout
-- [ ] Tables render correctly in Markdown preview
-- [ ] No sensitive or real patient data in examples
+- Method and path
+- One-sentence purpose statement
+- Authentication and authorization requirements
+- Request parameters and payload details
+- Success and error examples
+- Business rules, constraints, and side effects
+- Versioning or deprecation notes when relevant
 
 ---
 
-## 8. Revision History
+## 8. Portfolio sanitization rules
 
-| Version | Date | Author | Changes |
-|---|---|---|---|
-| 1.0 | 2025-06-01 | Pavlo Soletskyi | Initial style guide |
-| 1.5 | 2025-09-15 | Pavlo Soletskyi | Added API documentation standards, diagram guidelines |
-| 2.0 | 2026-03-01 | Pavlo Soletskyi | Added review checklist, expanded terminology rules, folder structure |
+- Replace real company, client, reviewer, and stakeholder names with neutral
+  placeholders.
+- Replace internal hostnames, repository links, and contact channels unless
+  they are explicitly portfolio-safe examples.
+- Use fictional sample identities for users, providers, and locations.
+- Preserve technical credibility while removing identifying associations.
+
+---
+
+## 9. Review checklist
+
+Before publishing or sharing documentation, verify the following:
+
+- [ ] Metadata is complete and current
+- [ ] Heading hierarchy is consistent
+- [ ] Terminology matches the style guide
+- [ ] Examples are realistic and fictional
+- [ ] Diagrams include text descriptions
+- [ ] Links and references point to valid targets
+- [ ] Revision history reflects the latest changes
+- [ ] Sensitive or identifying details are removed
+
+---
+
+## 10. Revision history
+
+| Version | Date       | Author           | Changes                                                           |
+| ------- | ---------- | ---------------- | ----------------------------------------------------------------- |
+| 1.0     | 2025-06-01 | Portfolio Sample | Initial style guide                                               |
+| 1.5     | 2025-09-15 | Portfolio Sample | Added API documentation standards and diagram guidance            |
+| 2.0     | 2026-03-01 | Portfolio Sample | Added review checklist, expanded terminology rules, and structure |
+| 2.1     | 2026-04-23 | Portfolio Sample | Added portfolio sanitization and accessibility requirements       |

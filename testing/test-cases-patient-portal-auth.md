@@ -1,5 +1,5 @@
 # Test Cases — Patient Portal Authentication
-## MedConnect Platform
+## Example Platform
 
 | Field | Value |
 |---|---|
@@ -15,18 +15,18 @@
 
 **Priority:** High | **Requirement:** FR-101 | **Type:** Functional
 
-**Preconditions:** Patient record exists in EHR (Jane Doe, DOB: 1990-05-15, Insurance: INS-12345). No prior portal registration.
+**Preconditions:** A matching user record exists in the source system (Sample User, DOB: 1990-05-15, Account ID: ACCT-12345). No prior portal registration.
 
 | Step | Action | Expected Result |
 |---|---|---|
 | 1 | Navigate to `/register` | Registration form loads within 2 seconds |
-| 2 | Enter: Jane Doe, DOB 05/15/1990, email jane.doe@example.com, INS-12345 | Validation passes on all fields |
+| 2 | Enter: Sample User, DOB 05/15/1990, email sample.user@example.test, ACCT-12345 | Validation passes on all fields |
 | 3 | Click "Create Account" | Loading indicator appears |
 | 4 | Wait for processing | Success: "Account created. Check your email to verify." |
 | 5 | Check email inbox | Confirmation email received within 30 seconds |
 | 6 | Click verification link | Login page with "Email verified" banner |
 
-**Postconditions:** Account active in IAM; linked to EHR record.
+**Postconditions:** Account active in IAM; linked to the source-system record.
 
 ---
 
@@ -34,12 +34,12 @@
 
 **Priority:** High | **Requirement:** FR-102 | **Type:** Negative
 
-**Preconditions:** No matching EHR record for submitted data.
+**Preconditions:** No matching source-system record exists for the submitted data.
 
 | Step | Action | Expected Result |
 |---|---|---|
 | 1 | Navigate to `/register` | Form loads |
-| 2 | Enter: John Smith, DOB 01/01/1985, INS FAKE-999 | Fields accept input |
+| 2 | Enter: Example User, DOB 01/01/1985, ACCT-99999 | Fields accept input |
 | 3 | Click "Create Account" | Error: "We could not verify your identity" within 10 seconds |
 | 4 | Verify IAM | No new account created |
 

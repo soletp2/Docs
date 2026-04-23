@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-## Patient Portal — MedConnect Platform
+## Patient Portal — Example Platform
 
 | Field | Value |
 |---|---|
@@ -9,8 +9,8 @@
 | **Status** | Approved |
 | **Author** | Pavlo Soletskyi |
 | **Last Updated** | 2026-02-28 |
-| **Approver** | Dr. Elena Torres, Chief Medical Officer |
-| **Classification** | Internal / Controlled |
+| **Approver** | Clinical Reviewer |
+| **Classification** | Portfolio Sample / Sanitized |
 
 ---
 
@@ -18,7 +18,7 @@
 
 ### 1.1 Purpose
 
-This Software Requirements Specification defines the functional and non-functional requirements for the **Patient Portal** module of the MedConnect healthcare platform. The Patient Portal enables patients to securely access their health records, schedule appointments, communicate with care providers, and manage prescriptions through a responsive web application.
+This Software Requirements Specification defines the functional and non-functional requirements for the **Patient Portal** module of the Example Platform healthcare solution. The Patient Portal enables patients to securely access their health records, schedule appointments, communicate with care providers, and manage prescriptions through a responsive web application.
 
 This document serves as the authoritative source for development, testing, and validation activities and supports traceability from stakeholder needs through implementation and verification.
 
@@ -35,7 +35,7 @@ The Patient Portal covers the following capabilities:
 - Insurance and billing summary access
 - Notification preferences and delivery
 
-              - Out of scope for this release: telemedicine video visits, wearable device integration, and third-party health app data import.
+Out of scope for this release: telemedicine video visits, wearable device integration, and third-party health app data import.
 
 ### 1.3 Definitions, Acronyms, and Abbreviations
 | Term | Definition |
@@ -53,10 +53,10 @@ The Patient Portal covers the following capabilities:
 ### 1.4 References
 | ID | Document | Version |
 |---|---|---|
-| REF-001 | MedConnect System Architecture Document | 3.0 |
+| REF-001 | Example Platform System Architecture Document | 3.0 |
 | REF-002 | HIPAA Security Rule (45 CFR Part 164) | Current |
 | REF-003 | HL7 FHIR R4 Specification | 4.0.1 |
-| REF-004 | MedConnect UI/UX Design System | 1.4 |
+| REF-004 | Example Platform UI/UX Design System | 1.4 |
 | REF-005 | WCAG 2.1 Accessibility Guidelines | AA Conformance |
 
 ---
@@ -65,28 +65,28 @@ The Patient Portal covers the following capabilities:
 
 ### 2.1 Product Perspective
 
-              The Patient Portal is one of five core modules in the MedConnect platform. It interfaces with:
+The Patient Portal is one of five core modules in the Example Platform. It interfaces with:
 
-              - **EHR Engine** — retrieves clinical data (diagnoses, medications, allergies, lab results)
+- **EHR Engine** — retrieves clinical data such as diagnoses, medications, allergies, and lab results
 - **Scheduling Service** — manages provider availability and appointment booking
 - **Messaging Service** — handles encrypted patient-provider communication
 - **Identity & Access Management (IAM)** — manages authentication, authorization, and session control
 - **Notification Service** — delivers email, SMS, and push notifications
 - **Billing Gateway** — provides insurance summaries and payment history
 
-                        - ```
-                          ┌─────────────────────────────────────────────────┐
-                          │                  Patient Portal                  │
-                          │           (Web / Responsive PWA)                 │
-                          ├─────────┬──────────┬──────────┬─────────────────┤
-                          │   EHR   │Scheduling│Messaging │  Notification   │
-                          │  Engine │ Service  │ Service  │    Service      │
-                          ├─────────┴──────────┴──────────┴─────────────────┤
-                          │          Identity & Access Management            │
-                          ├─────────────────────────────────────────────────┤
-                          │               Billing Gateway                    │
-                          └─────────────────────────────────────────────────┘
-                          ```
+```text
+┌─────────────────────────────────────────────────┐
+│                  Patient Portal                 │
+│             (Web / Responsive PWA)              │
+├─────────┬──────────┬──────────┬─────────────────┤
+│   EHR   │Scheduling│Messaging │  Notification   │
+│  Engine │ Service  │ Service  │    Service      │
+├─────────┴──────────┴──────────┴─────────────────┤
+│          Identity & Access Management           │
+├─────────────────────────────────────────────────┤
+│                 Billing Gateway                 │
+└─────────────────────────────────────────────────┘
+```
 
 ### 2.2 User Classes and Characteristics
 | User Class | Description | Access Level |
@@ -98,9 +98,9 @@ The Patient Portal covers the following capabilities:
 
 ### 2.3 Operating Environment
 
-                          - **Client:** Modern web browsers (Chrome 120+, Firefox 115+, Safari 17+, Edge 120+); responsive design for mobile and tablet
-- **Server:** Kubernetes-orchestrated microservices deployed on AWS (us-east-1 primary, eu-west-1 secondary)
-- **Database:** PostgreSQL 16 (transactional), Redis 7 (session/cache), Amazon S3 (document storage)
+- **Client:** Modern web browsers (Chrome 120+, Firefox 115+, Safari 17+, Edge 120+); responsive design for mobile and tablet
+- **Server:** Kubernetes-orchestrated microservices deployed in redundant regions
+- **Database:** PostgreSQL 16 (transactional), Redis 7 (session/cache), object storage for document assets
 - **Integration:** HL7 FHIR R4 over HTTPS; SMART on FHIR for authorization
 
 ### 2.4 Constraints
@@ -113,7 +113,7 @@ The Patient Portal covers the following capabilities:
 ### 2.5 Assumptions and Dependencies
 - The EHR Engine API (v3.x) will be available and stable before portal integration testing
 - Patient identity verification is performed during initial registration via a third-party identity-proofing service
-- The Notification Service supports email, SMS (via Twilio), and push (via Firebase Cloud Messaging)
+- The Notification Service supports email, SMS, and push delivery through configured providers
 
 ---
 
@@ -227,7 +227,7 @@ The Patient Portal covers the following capabilities:
 ### 6.1 Revision History
 | Version | Date | Author | Changes |
 |---|---|---|---|
-| 1.0 | 2025-08-15 | Pavlo Soletskyi | Initial draft |
-| 1.5 | 2025-10-01 | Pavlo Soletskyi | Added NFRs, traceability matrix, accessibility requirements |
-| 2.0 | 2025-12-10 | Pavlo Soletskyi | Incorporated stakeholder review feedback; added prescription management |
-| 2.1 | 2026-02-28 | Pavlo Soletskyi | Updated performance targets; added FHIR export requirement |
+| 1.0 | 2025-08-15 | Portfolio Sample | Initial draft |
+| 1.5 | 2025-10-01 | Portfolio Sample | Added NFRs, traceability matrix, and accessibility requirements |
+| 2.0 | 2025-12-10 | Portfolio Sample | Incorporated stakeholder review feedback and added prescription management |
+| 2.1 | 2026-02-28 | Portfolio Sample | Updated performance targets and added FHIR export requirements |

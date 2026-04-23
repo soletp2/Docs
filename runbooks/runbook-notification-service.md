@@ -1,13 +1,13 @@
 # Runbook: Notification Service
 
-## MedConnect Platform — Operations Guide
+## Example Platform — Operations Guide
 
 | Field | Value |
 |---|---|
 | **Service** | notification-service |
 | **Owner** | Platform Engineering Team |
-| **On-Call Rotation** | #oncall-platform (PagerDuty) |
-| **Escalation** | Andrii Koval (Lead), Maria Santos (Architect) |
+| **On-Call Rotation** | Platform operations rotation |
+| **Escalation** | Primary on-call engineer, backup on-call engineer |
 | **Last Updated** | 2026-03-01 |
 | **Author** | Pavlo Soletskyi |
 
@@ -15,18 +15,18 @@
 
 ## 1. Service Overview
 
-The Notification Service delivers transactional notifications (email, SMS, push) to MedConnect users. It consumes events from RabbitMQ and routes rendered messages through channel-specific adapters (Amazon SES, Twilio, Firebase Cloud Messaging).
+The Notification Service delivers transactional notifications (email, SMS, push) to Example Platform users. It consumes events from RabbitMQ and routes rendered messages through channel-specific adapters.
 
 **Critical Dependencies:**
 
 | Dependency | Type | Impact if Unavailable |
 |---|---|---|
-| RabbitMQ (Amazon MQ) | Message broker | No new notifications processed; messages queue in broker |
+| RabbitMQ | Message broker | No new notifications processed; messages queue in broker |
 | PostgreSQL | Template store + delivery log | Cannot render templates or log delivery status |
 | Redis | Idempotency cache | Risk of duplicate notifications |
-| Amazon SES | Email delivery | Email channel unavailable; fallback to SMS if configured |
-| Twilio | SMS delivery | SMS channel unavailable |
-| Firebase Cloud Messaging | Push delivery | Push channel unavailable |
+| Email Provider | Email delivery | Email channel unavailable; fallback to SMS if configured |
+| SMS Provider | SMS delivery | SMS channel unavailable |
+| Push Provider | Push delivery | Push channel unavailable |
 
 **Health Check Endpoint:** `GET /health` → returns `200 OK` with component status
 
@@ -55,7 +55,7 @@ The Notification Service delivers transactional notifications (email, SMS, push)
 **Symptoms:**
 
 - Grafana dashboard shows delivery failure rate above 5%
-- PagerDuty alert: `NotificationDeliveryFailureRate`
+- On-call alert: `NotificationDeliveryFailureRate`
 - Users may report not receiving notifications
 
 **Diagnosis Steps:**
@@ -73,18 +73,15 @@ The Notification Service delivers transactional notifications (email, SMS, push)
    kubectl logs -l app=notification-service --since=15m | grep "ERROR" | head -50
    ```
 
-3. Verify external provider status:
-   - Amazon SES: https://health.aws.amazon.com/ (check us-east-1 SES)
-   - Twilio: https://status.twilio.com/
-   - Firebase: https://status.firebase.google.com/
+3. Verify external provider status using the active provider status pages for email, SMS, and push delivery.
 
 **Resolution:**
 
 | Root Cause | Action |
 |---|---|
-| SES sending limit reached | Request limit increase via AWS Support; temporarily route critical emails via backup SMTP |
-| Twilio API errors (5xx) | Wait for Twilio recovery; enable email fallback for SMS-only users |
-| FCM token expired | Trigger token refresh via `POST /internal/push-tokens/refresh` |
+| Email provider sending limit reached | Request a limit increase through provider support; temporarily route critical emails through the backup SMTP path |
+| SMS provider API errors (5xx) | Wait for provider recovery; enable email fallback for SMS-only users |
+| Push token expired | Trigger token refresh via `POST /internal/push-tokens/refresh` |
 | Invalid template data | Check dead-letter queue; fix template and reprocess |
 | Network timeout to provider | Check VPC/NAT Gateway; restart affected pods |
 
@@ -184,11 +181,11 @@ kubectl rollout undo deployment/notification-service
 
 ```bash
 # 1. Verify the image is available
-docker pull ghcr.io/medconnect/notification-service:$NEW_VERSION
+docker pull registry.example-platform.test/notification-service:$NEW_VERSION
 
 # 2. Update the deployment
 kubectl set image deployment/notification-service \
-  notification-service=ghcr.io/medconnect/notification-service:$NEW_VERSION
+  notification-service=registry.example-platform.test/notification-service:$NEW_VERSION
 
 # 3. Monitor the rollout
 kubectl rollout status deployment/notification-service
@@ -206,7 +203,7 @@ curl -s https://notification-service.internal/health | jq .
    VALUES (
      'prescription.refill.approved', 1, 'en-US', 'email',
      'Your Prescription Refill Has Been Approved',
-     'Hello {{patient_name}}, your refill for {{medication_name}} has been approved.',
+     'Hello {{user_name}}, your refill for {{medication_name}} has been approved.',
      true
    );
    ```
@@ -221,7 +218,7 @@ curl -s https://notification-service.internal/health | jq .
        "locale": "en-US",
        "channel": "email",
        "data": {
-         "patient_name": "Test User",
+         "user_name": "Sample User",
          "medication_name": "Lisinopril 10mg"
        }
      }'
@@ -246,7 +243,7 @@ kubectl scale deployment/notification-service --replicas=4
 
 ## 4. Monitoring Dashboard
 
-**Grafana Dashboard:** `MedConnect / Notification Service`
+**Grafana Dashboard:** `Example Platform / Notification Service`
 
 Key panels:
 
@@ -265,7 +262,7 @@ Key panels:
 
 | Role | Name | Contact |
 |---|---|---|
-| Service Owner | Andrii Koval | @andrii.koval (Slack) |
-| Platform On-Call | Rotation | #oncall-platform (Slack), PagerDuty |
-| AWS Support | — | AWS Support Console (Business tier) |
-| Twilio Support | — | support@twilio.com |
+| Service Owner | Platform Operations Team | Team alias |
+| Platform On-Call | Rotation | Internal on-call process |
+| Infrastructure Support | External Vendor | Provider support portal |
+| Messaging Provider Support | External Vendor | Provider support portal |

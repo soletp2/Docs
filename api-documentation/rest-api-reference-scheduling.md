@@ -2,7 +2,7 @@
 
 ## MedConnect Platform · API Version 2.0
 
-**Base URL:** `https://api.medconnect.io/v2`  
+**Base URL:** `https://api.example-platform.test/v2`  
 **Authentication:** OAuth 2.0 Bearer Token (`scheduling:read`, `scheduling:write`)  
 **Content Type:** `application/json`
 
@@ -28,7 +28,7 @@ The Scheduling Service API enables clients to manage provider availability, appo
     "message": "The requested appointment slot is no longer available.",
     "details": { "slot_id": "slot_abc123" },
     "request_id": "req_7f8g9h0i",
-    "documentation_url": "https://docs.medconnect.io/errors/SLOT_NOT_AVAILABLE"
+    "documentation_url": "https://docs.example-platform.test/errors/SLOT_NOT_AVAILABLE"
   }
 }
 ```
@@ -70,12 +70,12 @@ GET /providers
 {
   "data": [
     {
-      "id": "prov_dr_smith",
-      "name": "Dr. Sarah Smith",
+      "id": "prov_sample_provider",
+      "name": "Sample Provider",
       "specialty": "Internal Medicine",
       "location": {
-        "id": "loc_clinic_a",
-        "name": "MedConnect Clinic A"
+        "id": "loc_example_a",
+        "name": "Example Clinic A"
       },
       "accepting_new_patients": true,
       "next_available_slot": "2026-03-10T09:00:00Z"
@@ -99,7 +99,7 @@ GET /providers/{providerId}/availability?from=2026-03-10&to=2026-03-17
 
 ```json
 {
-  "provider_id": "prov_dr_smith",
+  "provider_id": "prov_sample_provider",
   "slots": [
     {
       "id": "slot_001",
@@ -124,7 +124,7 @@ POST /appointments
 ```json
 {
   "slot_id": "slot_001",
-  "patient_id": "pat_jane_doe",
+  "patient_id": "pat_sample_user",
   "reason": "Annual physical examination",
   "appointment_type": "in_person"
 }
@@ -136,13 +136,13 @@ POST /appointments
 {
   "id": "appt_12345",
   "provider": {
-    "id": "prov_dr_smith",
-    "name": "Dr. Sarah Smith"
+    "id": "prov_sample_provider",
+    "name": "Sample Provider"
   },
   "start": "2026-03-10T09:00:00Z",
   "end": "2026-03-10T09:30:00Z",
   "status": "confirmed",
-  "confirmation_number": "MC-2026-78432"
+  "confirmation_number": "EP-2026-78432"
 }
 ```
 
