@@ -1,6 +1,6 @@
 # Scheduling Service — REST API Reference
 
-## MedConnect Platform · API Version 2.0
+## Example Platform · API Version 2.0
 
 **Base URL:** `https://api.example-platform.test/v2`  
 **Authentication:** OAuth 2.0 Bearer Token (`scheduling:read`, `scheduling:write`)  
